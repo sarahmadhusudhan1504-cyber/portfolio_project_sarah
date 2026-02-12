@@ -1,28 +1,27 @@
 document.getElementById("contactForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    let name = document.getElementById("name").value;
-    let email = document.getElementById("email").value;
-    let message = document.getElementById("message").value;
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
 
-    fetch("http://127.0.0.1:5000/submit", {
+    // Backend URL
+    let backendURL = "http://127.0.0.1:5000/submit";
+
+    fetch(backendURL, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message
-        })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message })
     })
     .then(response => response.json())
     .then(data => {
-        document.getElementById("response").innerText =
-            "Message saved successfully 💾";
+        document.getElementById("response").innerText = data.message;
+        if (data.status === "success") {
+            document.getElementById("contactForm").reset();
+        }
     })
     .catch(error => {
-        document.getElementById("response").innerText =
-            "Error sending message ❌";
+        document.getElementById("response").innerText = "Error sending message ❌";
+        console.error(error);
     });
 });

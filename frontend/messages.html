@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Received Messages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+            color: #222;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1fb6c8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background: #1fb6c8;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background: #edf9fb;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Received Messages</h1>
+
+<table id="messagesTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Messages will load here -->
+    </tbody>
+</table>
+
+<script>
+    // Load messages from backend
+    fetch("http://127.0.0.1:5000/messages")
+        .then(res => res.json())
+        .then(data => {
+            const tbody = document.querySelector("#messagesTable tbody");
+            data.forEach(msg => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${msg.id}</td>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.message}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(err => {
+            alert("Error loading messages. Make sure backend is running!");
+            console.error(err);
+        });
+</script>
+
+</body>
+</html>
